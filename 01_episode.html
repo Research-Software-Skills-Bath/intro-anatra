@@ -13171,12 +13171,13 @@ div#notebook {
 <p><strong>Questions</strong></p>
 <ul>
 <li>How do I access Anatra?</li>
+<li>How do I connect from a University Windows device using PuTTY or KiTTY?</li>
 <li>Where do I find out more information about ssh and security?</li>
 </ul>
 <p><strong>Objectives</strong></p>
 <ul>
 <li>Understand what ssh is, and securing your connection</li>
-<li>Be able to log-on to Anatra</li>
+<li>Be able to log on to Anatra from a terminal, or with PuTTY/KiTTY</li>
 </ul>
 
 </div>
@@ -13189,10 +13190,10 @@ div#notebook {
     <h3 id="-SSH%20"><i class="fa fa-info-circle"></i> SSH
 </h3>
     <p>As HPC services are remote machines, interaction is done over an encrypted communication channel called Secure Shell version 2 (SSH-2). This allows command-line access to one of the login nodes of a HPC service, from which you can run commands or use a command-line text editor to edit files.</p>
-<h3 id="Security">Security<a class="anchor-link" href="#Security">&#182;</a></h3><p>Users and system operators have a shared responsibility to ensure the security of resources. System operators monitor the system, ensure security patches are up-to-date and that the systems is configured to restrict access correctly e.g. so that users cannot see each others data/files by default.</p>
+<h3 id="Security">Security<a class="anchor-link" href="#Security">&#182;</a></h3><p>Users and system operators have a shared responsibility to ensure the security of resources. System operators monitor the system, ensure security patches are up-to-date and that the system is configured to restrict access correctly e.g. so that users cannot see each others data/files by default.</p>
 <p>Users should follow best practice to mitigate the risk of accounts and access details being compromised, e.g. we all know that we must keep our passwords secret. You shouldn't make your files accessible to others unless necessary.</p>
 <h3 id="Strong-passwords">Strong passwords<a class="anchor-link" href="#Strong-passwords">&#182;</a></h3><p>A strong password describes a password that is difficult to detect by both humans and computer programs, effectively protecting data from unauthorized access. A strong password consists of at least twelve characters (and the more characters, the stronger the password) that are a combination of letters, numbers and symbols  (@, !, &amp;, ^ etc) if allowed. Passwords are typically case-sensitive, so a strong password contains letters in both uppercase and lowercase. Strong passwords also do not contain words that can be found in a dictionary or parts of the user's own name.</p>
-<h3 id="SSH-key-pairs">SSH key pairs<a class="anchor-link" href="#SSH-key-pairs">&#182;</a></h3><p>As with Balena, we do not currently support authentication via key pairs.</p>
+<h3 id="SSH-key-pairs">SSH key pairs<a class="anchor-link" href="#SSH-key-pairs">&#182;</a></h3><p>Anatra does not currently support authentication via SSH key pairs; you log in with your University username and password.</p>
 <h3 id="More-details-on-ssh-and-security">More details on ssh and security<a class="anchor-link" href="#More-details-on-ssh-and-security">&#182;</a></h3><p>For further details on ssh, and security you can visit the ARC lesson:</p>
 <p><a href="https://arc-lessons.github.io/security/00_schedule.html">https://arc-lessons.github.io/security/00_schedule.html</a></p>
 </div>
@@ -13202,58 +13203,19 @@ div#notebook {
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Logging-onto-the-University-Linux-service">Logging onto the University Linux service<a class="anchor-link" href="#Logging-onto-the-University-Linux-service">&#182;</a></h2><p>The cloud HPC service can only be accessed either on campus or from behind the University VPN. For details on accessing the VPN you can visit <a href="https://www.bath.ac.uk/guides/setting-up-vpn-on-your-device/">https://www.bath.ac.uk/guides/setting-up-vpn-on-your-device/</a>.</p>
-<p>An alternative is to go through the University linux service (which is what we shall do here - but if behind the VPN you can jump staight to logging onto the cloud HPC service).</p>
-<p>Let's try logging on to the University linux service. (For a more in depth description visit our <a href="https://arc-lessons.github.io/security/02_ssh.html">guide on how to login</a>).</p>
-<p>You can log-in to <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">linux.bath.ac.uk</code> with you University username and password using the following command from the terminal window:</p>
-<p><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh [userID]@linux.bath.ac.uk</code></p>
-<p>Insert your University credentials and you should be greeted with the following log-in message:</p>
-<div class="highlight"><pre><span></span><span class="go">This is a service for Staff and Students of the</span>
-<span class="go">University of Bath.</span>
-
-<span class="go">Disconnect NOW if you have not been expressly authorised</span>
-<span class="go">to use this system.</span>
-
-<span class="go">Unauthorised use is a criminal offence under the Computer</span>
-<span class="go">Misuse Act 1990.</span>
-
-<span class="go">Communications on or through the University of Bath</span>
-<span class="go">computer systems may be monitored or recorded to secure</span>
-<span class="go">effective system operation and for other lawful purposes.</span>
-
-<span class="go"> ________________________________________</span>
-<span class="gp gp-VirtualEnv">(  _  _                      ®           )</span>
-<span class="gp gp-VirtualEnv">( | |(_)</span> <span class="go">_ __   _   _ __  __             )</span>
-<span class="gp gp-VirtualEnv">( | || || '_ \ | | | |\ \/ /             )</span>
-<span class="gp gp-VirtualEnv">( | || || | | || |_| | &gt;  &lt;              )</span>
-<span class="gp gp-VirtualEnv">( |_||_||_| |_| \__,_|/_/\_\ .bath.ac.uk )</span>
-<span class="gp gp-VirtualEnv">(                                        )</span>
-<span class="go"> ----------------------------------------</span>
-
-<span class="go">       ▓▓▓▓▓</span>
-<span class="go"> ▓▓▓ ▓▓▓▓▓▓▓▓▓ ▓▓▓  OS:     Ubuntu 18.04.6 LTS</span>
-<span class="go"> ▓ ▓░░░▓▓▓▓▓▓▓▓▓ ▓  Codename:   Bionic Beaver</span>
-<span class="go">  ▓░░░░░▓▓▓▓▓▓▓▓▓   Kernel: 4.15.0-166-generic</span>
-<span class="go"> ░░░██░░▓▓▓▓▓2 ▓▓▓  Hostname:   linux2.bath.ac.uk</span>
-<span class="go"> ░░░░░░▓▓▓▓▓▓▓▓▓▓▓  Cores:  4 @ 2.14 GHz</span>
-<span class="go"> ▓▓▓▓▓       ▓▓▓▓▓  CPU:    Intel(R) Xeon(R) E5-2660</span>
-<span class="go">  ▓▓▓▓▓▓   ▓▓▓▓▓▓   RAM:    16 GB</span>
-<span class="go">   ▓▓▓▓██║██▓▓▓▓    Users:  2</span>
-<span class="go">     ▓▓██║██▓▓</span>
-<span class="go">       ██║██</span>
-
-
-<span class="go">---------------------------------------------------------</span>
-<span class="go">Run the command software to see what is available</span>
-<span class="go">---------------------------------------------------------</span>
-<span class="go">Issues or requests goto - http://go.bath.ac.uk/helpform</span>
-<span class="go">---------------------------------------------------------</span>
-<span class="go">Linux® is the registered trademark of Linus Torvalds</span>
-<span class="go">---------------------------------------------------------</span>
-<span class="go">Last login: Fri Dec 10 12:33:23 2021 from 172.25.63.115</span>
-
-<span class="go">mjc62 in linux2 in ~</span>
-</pre></div>
+<h2 id="Before-you-connect:-campus-network-or-VPN">Before you connect: campus network or VPN<a class="anchor-link" href="#Before-you-connect:-campus-network-or-VPN">&#182;</a></h2><p>Anatra can only be accessed from the University network. You need to either:</p>
+<ul>
+<li>be <strong>on campus</strong>, connected to the University network, or</li>
+<li>be connected to the <strong>University VPN</strong> if you are working off campus.</li>
+</ul>
+<p>University-owned devices already have the VPN set up in their network settings. For personal devices, see the University guide on <a href="https://www.bath.ac.uk/guides/setting-up-vpn-on-your-device/">setting up VPN on your device</a>.</p>
+<blockquote><p><strong>Note:</strong> Earlier versions of this lesson suggested logging on to the University Linux service (<code style="background-color:#F7F7F7;border:1px solid #CFCFCF">linux.bath.ac.uk</code>) first and using it as a "jump host" to reach Anatra. <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">linux.bath.ac.uk</code> is now also only reachable from the University network or VPN, so this extra step is no longer needed: once you are on campus or on the VPN, connect to Anatra directly.</p>
+</blockquote>
+<p>There are two common ways to connect, both covered below:</p>
+<ol>
+<li><strong>From a terminal</strong> using the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh</code> command (macOS, Linux, and Windows 10/11 via PowerShell or Windows Terminal).</li>
+<li><strong>With PuTTY or KiTTY</strong>, graphical SSH clients available on University Windows devices.</li>
+</ol>
 
 </div>
 </div>
@@ -13261,9 +13223,18 @@ div#notebook {
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Logging-onto-the-Anatra-HPC-service">Logging onto the Anatra HPC service<a class="anchor-link" href="#Logging-onto-the-Anatra-HPC-service">&#182;</a></h2><p>Now we are on the University linux service (or behind the University's VPN) we can try logging onto the new Anatra HPC environment.</p>
-<p><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh [userID]@anatra.bath.ac.uk</code></p>
-<p>You should be greeted with the Anatra login:</p>
+<h2 id="Option-1:-Logging-on-from-a-terminal">Option 1: Logging on from a terminal<a class="anchor-link" href="#Option-1:-Logging-on-from-a-terminal">&#182;</a></h2><p>Open a terminal:</p>
+<ul>
+<li><strong>macOS:</strong> Applications → Utilities → Terminal</li>
+<li><strong>Linux:</strong> your usual terminal application</li>
+<li><strong>Windows 10/11:</strong> PowerShell or Windows Terminal (both include an <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh</code> client)</li>
+</ul>
+<p>Then run the following, replacing <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">[userID]</code> with your University username (e.g. <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">abc123</code>):</p>
+<div class="highlight"><pre><span></span>ssh<span class="w"> </span><span class="o">[</span>userID<span class="o">]</span>@anatra.bath.ac.uk
+</pre></div>
+<p>The first time you connect, <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh</code> will tell you it can't verify the authenticity of the host and ask whether you want to continue connecting. Type <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">yes</code> and press Enter; this saves Anatra's host key so you won't be asked again.</p>
+<p>You will then be prompted for your University password. Nothing will appear on screen as you type it; this is normal. Press Enter when done.</p>
+<p>If successful, you should be greeted with the Anatra login message, which will look similar to this:</p>
 <div class="highlight"><pre><span></span><span class="go">_                _</span>
 <span class="go">   / \   _ __   __ _| |_ _ __ __ _</span>
 <span class="go">  / _ \ | '_ \ / _` | __| '__/ _` |</span>
@@ -13279,13 +13250,48 @@ div#notebook {
 
 <span class="go">-------------------------------------------------------------------------------</span>
 
-<span class="go">Last login: Sun Jan 23 15:50:37 2022 from 138.38.3.37</span>
+<span class="go">Last login: &lt;date and time&gt; from &lt;address&gt;</span>
 
-<span class="gp">[bad45@loginnode1 ~]$</span>
-<span class="gp">❯</span>
+<span class="gp">[userID@loginnode1 ~]$</span>
 </pre></div>
-<p>To achieve the above in a single command, <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">linux.bath.ac.uk</code> can be invoked as a JumpHost:</p>
-<p><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">ssh -J [userID]@linux.bath.ac.uk [userID]@anatra.bath.ac.uk</code></p>
+
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Option-2:-Logging-on-with-PuTTY-or-KiTTY-(Windows)">Option 2: Logging on with PuTTY or KiTTY (Windows)<a class="anchor-link" href="#Option-2:-Logging-on-with-PuTTY-or-KiTTY-(Windows)">&#182;</a></h2><p><a href="https://www.putty.org/">PuTTY</a> and KiTTY (a fork of PuTTY with the same interface) are SSH clients available on University Windows devices. The steps below are the same for both.</p>
+<ol>
+<li><p><strong>Open the program.</strong> Search for <strong>PuTTY</strong> (or <strong>KiTTY</strong>) from the Start menu.</p>
+</li>
+<li><p><strong>Enter the connection details.</strong> In the <em>Session</em> screen that opens:</p>
+<ul>
+<li><strong>Host Name (or IP address):</strong> <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">anatra.bath.ac.uk</code></li>
+<li><strong>Port:</strong> <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">22</code></li>
+<li><strong>Connection type:</strong> <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">SSH</code></li>
+</ul>
+</li>
+</ol>
+<!-- TODO: add screenshot of the PuTTY/KiTTY Session screen with anatra.bath.ac.uk entered, e.g. ![putty-session](./images/putty-session.png) -->
+
+<ol>
+<li><p><strong>(Optional) Save the session.</strong> Type a name such as <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Anatra</code> into the <em>Saved Sessions</em> box and click <strong>Save</strong>. Next time you can just double-click <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Anatra</code> in the list to connect.</p>
+<p>You can also pre-fill your username under <em>Connection → Data → Auto-login username</em> before saving, so you only need to enter your password each time.</p>
+</li>
+<li><p><strong>Click Open.</strong> The first time you connect you'll see a security alert saying the server's host key is not cached. Click <strong>Accept</strong> to trust Anatra and save its key.</p>
+</li>
+</ol>
+<!-- TODO: add screenshot of the first-connection host key alert, e.g. ![putty-host-key](./images/putty-host-key.png) -->
+
+<ol>
+<li><strong>Log in.</strong> A terminal window opens asking <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">login as:</code>. Enter your University username and press Enter, then enter your University password (nothing will appear on screen as you type) and press Enter.</li>
+</ol>
+<!-- TODO: add screenshot of the login prompt, e.g. ![putty-login](./images/putty-login.png) -->
+
+<p>If successful you will see the same Anatra welcome message shown in Option 1.</p>
+<blockquote><p><strong>Tip:</strong> If the connection times out or PuTTY reports "Network error: Connection timed out", check you are on the campus network or connected to the VPN.</p>
+</blockquote>
 
 </div>
 </div>
@@ -13294,21 +13300,6 @@ div#notebook {
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h3 id="Congratulations!-You're-now-logged-in-to-Anatra!!"><strong><em>Congratulations! You're now logged in to Anatra!!</em></strong><a class="anchor-link" href="#Congratulations!-You're-now-logged-in-to-Anatra!!">&#182;</a></h3>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<h3 id="On-Campus">On Campus<a class="anchor-link" href="#On-Campus">&#182;</a></h3><p>It is possible to log onto the University linux service from a University PC with:</p>
-<ul>
-<li>‘Start’ → All Programs → Xming → linux</li>
-</ul>
-<p>This launches a program called ‘Kitty’ which will try to connect to the linux service. A window should open which asks for <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">login as:</code>. Insert your University username, and you will be prompted for a password:</p>
-<p><img src="./images/linux-password.png" alt="linux-password"></p>
-<p>If you have successfully logged on, the window will display the same University Linux welcome message above.</p>
-<p>The process for accessing Anatra from this session is the same as above.</p>
-
 </div>
 </div>
 </div>
