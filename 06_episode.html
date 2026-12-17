@@ -13164,93 +13164,95 @@ div#notebook {
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h1 id="Running-Gaussian-Jobs">Running Gaussian Jobs<a class="anchor-link" href="#Running-Gaussian-Jobs">&#182;</a></h1><h2 id="Gaussian-09">Gaussian 09<a class="anchor-link" href="#Gaussian-09">&#182;</a></h2><p>Below is an example script for an Gaussian09 job, which should be submitted from the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/scratch/projects/[project-code]/</code> storage area.</p>
+<h1 id="Running-Gaussian-Jobs">Running Gaussian Jobs<a class="anchor-link" href="#Running-Gaussian-Jobs">&#182;</a></h1><blockquote><p><strong>We highly encourage all users to use the job script below for Gaussian 16 from now on.</strong> It replaces the earlier example scripts. It gives Gaussian the CPUs and memory Slurm allocated to your job, uses the job's local scratch space, and writes a short job summary to the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.out</code> file that helps RC Team if something goes wrong. If you have older Gaussian job scripts, please switch to this version.</p>
+</blockquote>
+<h2 id="Gaussian-16-job-script">Gaussian 16 job script<a class="anchor-link" href="#Gaussian-16-job-script">&#182;</a></h2><p>Save the script below as <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">gauss_example.slm</code> in the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/scratch/projects/[project-code]/</code> storage area, and submit your jobs from there. You only need to edit the <strong>YOUR SETTINGS</strong> section.</p>
 <div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Gaussian 16 example job</span>
+<span class="c1"># Guidance: https://research-software-skills-bath.github.io/intro-anatra/06_episode.html</span>
+<span class="c1">#</span>
+<span class="c1"># Edit only the YOUR SETTINGS section, then submit with:</span>
+<span class="c1">#     sbatch gauss_example.slm                     uses the input file set below</span>
+<span class="c1">#     sbatch gauss_example.slm inputs/mol.gjf      uses the input file you name</span>
+<span class="c1"># =============================================================================</span>
 
-<span class="c1">#SBATCH --job-name=g09-test</span>
-<span class="c1">#SBATCH --account=[your-account]</span>
-
-<span class="c1">#SBATCH --partition=nodes</span>
-<span class="c1">#SBATCH --output=%j.out</span>
-<span class="c1">#SBATCH --error=%j.err</span>
-
-<span class="c1"># Job time</span>
-<span class="c1">#SBATCH --time=1-0            # 1 day. Max wall time is 5 days</span>
-
-<span class="c1">#SBATCH --mem-per-cpu=2700    # Requesting more memory than this will</span>
-<span class="w">                              </span><span class="c1"># allocate more CPUS to the job</span>
-
-<span class="c1">## Gaussian uses single nodes</span>
-<span class="c1">#SBATCH --nodes=1</span>
+<span class="c1"># Fixed settings: no need to change</span>
+<span class="c1">#SBATCH --nodes=1                  # Gaussian runs on a single node</span>
 <span class="c1">#SBATCH --ntasks=1</span>
-<span class="c1">#SBATCH --cpus-per-task=12</span>
+<span class="c1">#SBATCH --output=%x-%j.out         # job output and errors, in one file</span>
 
-module<span class="w"> </span>purge
-module<span class="w"> </span>load<span class="w"> </span>gaussian/09/A.02
-
-<span class="nb">source</span><span class="w"> </span><span class="nv">$g09profile</span>
-
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_PDEF</span><span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_MDEF</span><span class="o">=</span><span class="k">$((</span><span class="nv">SLURM_MEM_PER_CPU</span><span class="o">*</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="k">))</span>MB
-
-<span class="c1"># Setup scratch directory for Gaussian</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_SCRDIR</span><span class="o">=</span>/tmp/<span class="nv">$USER</span>/<span class="nv">$SLURM_JOB_ID</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
-chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
-
-<span class="nv">infile</span><span class="o">=</span><span class="s2">"inputs/example.gjf"</span>
-
-
-g09<span class="w"> </span>&lt;<span class="w"> </span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$infile</span><span class="k">)</span><span class="w"> </span>&gt;<span class="w"> </span>output.log
-
-<span class="c1">#Clean Up</span>
-rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
-</pre></div>
-<h2 id="Gaussian-16">Gaussian 16<a class="anchor-link" href="#Gaussian-16">&#182;</a></h2><p>Below is an example script for a g16 run, which should be submitted from the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/scratch/projects/[project-code]/</code> storage area.</p>
-<div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
-
+<span class="c1"># ----- YOUR SETTINGS ---------------------------------------------------------</span>
 <span class="c1">#SBATCH --job-name=g16-test</span>
 <span class="c1">#SBATCH --account=[your-account]</span>
+<span class="c1">#SBATCH --partition=chemistry    # or nodes</span>
+<span class="c1">#SBATCH --time=1-0               # 1 day (maximum is 5 days)</span>
+<span class="c1">#SBATCH --cpus-per-task=12       # cores for Gaussian: 48 or fewer</span>
+<span class="c1">##SBATCH --mem-per-cpu=          # leave default, for more memory: delete one # and set (only if past runs needed it)</span>
 
-<span class="c1">#SBATCH --partition=chemistry</span>
-<span class="c1">#SBATCH --output=%j.out</span>
-<span class="c1">#SBATCH --error=%j.err</span>
+<span class="nv">infile</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">inputs</span><span class="p">/example.gjf</span><span class="si">}</span><span class="s2">"</span><span class="w">  </span><span class="c1"># your Gaussian input file</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
 
-<span class="c1"># Job time</span>
-<span class="c1">#SBATCH --time=1-0            # 1 day. Max wall time is 3 days</span>
-
-<span class="c1">#SBATCH --mem-per-cpu=2700    # Requesting more memory than this will</span>
-<span class="w">                              </span><span class="c1"># allocate more CPUS to the job</span>
-
-<span class="c1">## Gaussian uses single nodes</span>
-<span class="c1">#SBATCH --nodes=1</span>
-<span class="c1">#SBATCH --ntasks=1</span>
-<span class="c1">#SBATCH --cpus-per-task=12</span>
+<span class="c1"># =============================================================================</span>
+<span class="c1"># Nothing to change below this line.</span>
+<span class="c1"># The rest sets Gaussian up to match your request above and writes a short</span>
+<span class="c1"># job summary to the .out file, which helps HPC support if something goes wrong.</span>
+<span class="c1"># =============================================================================</span>
 
 module<span class="w"> </span>purge
 module<span class="w"> </span>load<span class="w"> </span>gaussian/16/C.01
+<span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$g16profile</span><span class="s2">"</span><span class="w">               </span><span class="c1"># also points GAUSS_SCRDIR at this job's scratch space on local disk</span>
 
-<span class="nb">source</span><span class="w"> </span><span class="nv">$g16profile</span>
+<span class="c1"># Stop straight away if the input file or the scratch directory is missing</span>
+<span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="nv">$infile</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ERROR: input file '</span><span class="nv">$infile</span><span class="s2">' not found"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ERROR: job scratch directory not found (GAUSS_SCRDIR='</span><span class="nv">$GAUSS_SCRDIR</span><span class="s2">'). Please contact HPC support."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nv">logfile</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">infile</span><span class="p">%.*</span><span class="si">}</span><span class="s2">.log"</span><span class="w">         </span><span class="c1"># the log goes next to the input, with the same name</span>
 
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_PDEF</span><span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="si">}</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_MDEF</span><span class="o">=</span><span class="k">$((</span><span class="nv">SLURM_MEM_PER_CPU</span><span class="o">*</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="k">))</span>MB
+<span class="c1"># Note: %NProcShared / %Mem lines in the input file take priority over these therefore</span>
+<span class="c1"># We recommend allocating CPU/Mem from here and remove the %NProcShared / %Mem lines from the input file</span>
+<span class="c1"># Give Gaussian the CPUs and memory Slurm allocated, keeping back 4 GB</span>
+<span class="c1"># (or 20% for small jobs) for memory Gaussian uses outside %Mem</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_PDEF</span><span class="o">=</span><span class="si">${</span><span class="nv">SLURM_CPUS_PER_TASK</span><span class="k">:-</span><span class="nv">1</span><span class="si">}</span>
+<span class="nv">mem_mb</span><span class="o">=</span><span class="si">${</span><span class="nv">SLURM_MEM_PER_NODE</span><span class="k">:-$((</span><span class="w"> </span><span class="nv">SLURM_MEM_PER_CPU</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nv">SLURM_CPUS_ON_NODE</span><span class="w"> </span><span class="k">))</span><span class="si">}</span>
+<span class="nv">reserve</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="nv">mem_mb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">4096</span><span class="w"> </span>?<span class="w"> </span><span class="nv">mem_mb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">5</span><span class="w"> </span>:<span class="w"> </span><span class="m">4096</span><span class="w"> </span><span class="k">))</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_MDEF</span><span class="o">=</span><span class="s2">"</span><span class="k">$((</span><span class="w"> </span><span class="nv">mem_mb</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">reserve</span><span class="w"> </span><span class="k">))</span><span class="s2">MB"</span>
 
-<span class="c1"># Setup scratch directory for Gaussian</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GAUSS_SCRDIR</span><span class="o">=</span>/tmp/<span class="nv">$USER</span>/<span class="nv">$SLURM_JOB_ID</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
-chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
+<span class="c1"># ----- Job summary for HPC support (you can skip this part) ------------------</span>
+<span class="nv">allowed</span><span class="o">=</span><span class="k">$(</span>awk<span class="w"> </span><span class="s1">'/^Cpus_allowed_list/ {print $2}'</span><span class="w"> </span>/proc/self/status<span class="k">)</span>
+<span class="nv">phys</span><span class="o">=</span><span class="k">$(for</span><span class="w"> </span>r<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="si">${</span><span class="nv">allowed</span><span class="p">//,/ </span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>seq<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">r</span><span class="p">%-*</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">r</span><span class="p">#*-</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="w"> </span><span class="p">|</span>
+<span class="w">       </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>c<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>cat<span class="w"> </span><span class="s2">"/sys/devices/system/cpu/cpu</span><span class="nv">$c</span><span class="s2">/topology/thread_siblings_list"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="w"> </span><span class="p">|</span>
+<span class="w">       </span>sort<span class="w"> </span>-u<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="nv">overrides</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'^[[:space:]]*%(mem|nproc|cpu)'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$infile</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="s1">' '</span><span class="k">)</span>
 
-<span class="nv">infile</span><span class="o">=</span><span class="s2">"inputs/example.gjf"</span>
+cat<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<span class="s">=== Gaussian job ${SLURM_JOB_ID}, started $(date '+%F %T') ===</span>
+<span class="s">Node:       $(hostname -s) (partition ${SLURM_JOB_PARTITION})</span>
+<span class="s">Input:      ${infile} -&gt; ${logfile}</span>
+<span class="s">CPUs:       Gaussian ${GAUSS_PDEF} | job has ${SLURM_CPUS_ON_NODE} CPUs on ${phys} physical cores (${allowed})</span>
+<span class="s">Memory:     Gaussian ${GAUSS_MDEF} | job has ${mem_mb}MB</span>
+<span class="s">Scratch:    ${GAUSS_SCRDIR} ($(df -h --output=avail "$GAUSS_SCRDIR" | tail -n 1 | tr -d ' ') free)</span>
+<span class="s">Gaussian:   $(command -v g16)</span>
+<span class="s">Overrides:  ${overrides:-none}</span>
+<span class="s">EOF</span>
+<span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$overrides</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"WARNING: the Overrides in your input replace the CPU and memory values above. Remove them unless you need them."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 
+<span class="c1"># ----- Run Gaussian ----------------------------------------------------------</span>
+g16<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$infile</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$logfile</span><span class="s2">"</span>
+<span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
 
-g16<span class="w"> </span>&lt;<span class="w"> </span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$infile</span><span class="k">)</span><span class="w"> </span>&gt;<span class="w"> </span>output.log
-
-<span class="c1"># Clean Up</span>
-rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$GAUSS_SCRDIR</span>
+<span class="c1"># ----- End-of-job summary for HPC support ------------------------------------</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"=== Finished </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2">, exit code </span><span class="si">${</span><span class="nv">rc</span><span class="si">}</span><span class="s2"> ==="</span>
+grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'(Normal|Error) termination'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$logfile</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+<span class="nb">exit</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rc</span><span class="s2">"</span>
 </pre></div>
-<p>Assuming these files are saved as <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">example.slm</code> then they can be submitted with the command:</p>
-<div class="highlight"><pre><span></span><span class="go">sbatch example.slm</span>
+<h3 id="Submitting-the-job">Submitting the job<a class="anchor-link" href="#Submitting-the-job">&#182;</a></h3><div class="highlight"><pre><span></span><span class="go">sbatch gauss_example.slm                     # uses the input file set in the script</span>
+<span class="go">sbatch gauss_example.slm inputs/mol.gjf      # uses the input file you name</span>
 </pre></div>
+<p>Naming the input file on the command line means you can use the same script for every calculation.</p>
+<h3 id="Where-the-output-goes">Where the output goes<a class="anchor-link" href="#Where-the-output-goes">&#182;</a></h3><ul>
+<li><strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">&lt;job-name&gt;-&lt;job-id&gt;.out</code></strong>, in the directory you submitted from: the job summary, any errors, and the finish time and exit code.</li>
+<li><strong>The Gaussian <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.log</code> file</strong> goes next to your input file, with the same name. For example, <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">inputs/mol.gjf</code> writes <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">inputs/mol.log</code>.</li>
+</ul>
 
 </div>
 </div>
@@ -13258,8 +13260,9 @@ rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$GAUSS_SCR
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="GAUSS_SCRDIR">GAUSS_SCRDIR<a class="anchor-link" href="#GAUSS_SCRDIR">&#182;</a></h2><p>As part of the prejob commands for slurm, a temporary directory is created in <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/tmp/&lt;user_id&gt;/[id]</code>, where <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">[id]</code> is the slurm id of the job. This directory is automatically exported as <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">$GAUSS_SCRDIR</code> and should not be altered. This both improves performance of your job by performing write-heavy operations on the local NVMe drives of the compute node, prevents <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/scratch</code> from being slowed down, and cleans up files for you after jobs have completed.</p>
-<p>If for some reason you need these files, you have read access to this directory during the job but files will be deleted at the end of the slurm job.</p>
+<h2 id="Scratch-space-(GAUSS_SCRDIR)">Scratch space (GAUSS_SCRDIR)<a class="anchor-link" href="#Scratch-space-(GAUSS_SCRDIR)">&#182;</a></h2><p>When your job starts, a temporary scratch directory is created on the compute node's local NVMe drive at <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/tmp/jobs/&lt;job-id&gt;</code>. The <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">source "$g16profile"</code> line in the script points <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">$GAUSS_SCRDIR</code> at it, and the job summary shows it on the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Scratch:</code> line.</p>
+<p><strong>Don't change <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">$GAUSS_SCRDIR</code> unless you have a strong reason to.</strong> Using the local drive improves the performance of your job by keeping Gaussian's write-heavy operations on the compute node, prevents <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">/scratch</code> from being slowed down, and cleans up the files for you after the job has finished.</p>
+<p>If for some reason you need these files, you have read access to this directory during the job, but the files will be deleted at the end of the Slurm job.</p>
 
 </div>
 </div>
@@ -13268,14 +13271,13 @@ rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$GAUSS_SCR
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Best-practice:-use-no-more-than-48-cores-per-Gaussian-job">Best practice: use no more than 48 cores per Gaussian job<a class="anchor-link" href="#Best-practice:-use-no-more-than-48-cores-per-Gaussian-job">&#182;</a></h2><p>The <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">chemistry</code> partition nodes have <strong>48 physical cores</strong>, shown to Slurm as <strong>96 CPUs</strong>. A single Gaussian job runs fastest when its thread count matches the physical cores. Running more threads than that makes the job slower, not faster.</p>
-<ul>
-<li>Set <strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared</code> to 48 or less</strong> in your <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.gjf</code> input file, and request a matching <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--cpus-per-task</code> in your Slurm script.</li>
-<li><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared</code> in the input file overrides <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">GAUSS_PDEF</code> in the example scripts, so the value in your input file is the one Gaussian uses.</li>
-</ul>
+<p>Set the number of cores with <strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--cpus-per-task</code> in the job script</strong>, not in the input file. The script passes this value to Gaussian for you.</p>
+<div class="highlight"><pre><span></span><span class="c1">#SBATCH --cpus-per-task=48</span>
+</pre></div>
 <h3 id="Benchmark-results">Benchmark results<a class="anchor-link" href="#Benchmark-results">&#182;</a></h3><p>Wall times for two production inputs, each run as a single job on a <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">chemistry</code> node:</p>
 <table>
 <thead><tr>
-<th><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared</code></th>
+<th>Threads</th>
 <th>Input 1</th>
 <th>Input 2</th>
 </tr>
@@ -13293,13 +13295,37 @@ rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$GAUSS_SCR
 </tr>
 <tr>
 <td>96</td>
-<td>09:06:39 (8% slower than 48)</td>
-<td>22:48:47 (22% slower than 48)</td>
+<td>09:06:39<br>(8% slower than 48)</td>
+<td>22:48:47<br>(22% slower than 48)</td>
 </tr>
 </tbody>
 </table>
-<p>Going from 24 to 48 cut the runtime by about 30%. Going from 48 to 96 made both jobs slower, and how much slower depends on the calculation.</p>
-<p><strong>In summary:</strong> use <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared=48</code> or less for a single Gaussian job.</p>
+<p>Going from 24 to 48 threads cut the runtime by roughly 25–30%. 96 threads was up to 22% slower than 48, depending on the calculation.</p>
+<p><strong>In summary:</strong> request <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--cpus-per-task=48</code> or fewer for a single Gaussian job.</p>
+<h2 id="Memory">Memory<a class="anchor-link" href="#Memory">&#182;</a></h2><p>In most cases you don't need to request memory. The partition default is enough for most Gaussian jobs, so leave the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--mem-per-cpu</code> line commented out.</p>
+<p>Request more only when past runs show the calculation needs it, for example when a previous job ran out of memory. Delete one <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">#</code> from the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--mem-per-cpu</code> line and set a value:</p>
+<div class="highlight"><pre><span></span><span class="c1">#SBATCH --mem-per-cpu=4G</span>
+</pre></div>
+<p>The script passes the extra memory on to Gaussian automatically. It keeps back 4 GB (or 20% for small jobs) for memory Gaussian uses outside <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%Mem</code>.</p>
+<h2 id="Input-files:-don't-set-%Mem,-%NProcShared-or-%CPU">Input files: don't set %Mem, %NProcShared or %CPU<a class="anchor-link" href="#Input-files:-don't-set-%Mem,-%NProcShared-or-%CPU">&#182;</a></h2><p>Don't put <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%Mem</code>, <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared</code> or <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%CPU</code> lines in your <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.gjf</code> input files. The job script sets memory and cores from your Slurm allocation.</p>
+<ul>
+<li><strong>Input files reused from elsewhere</strong> (another cluster, a colleague, an older project) often contain these lines. Remove them before submitting. They override the script, and a <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%Mem</code> larger than your allocation gets the job killed, often hours into the run.</li>
+<li><strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%CPU</code></strong> pins Gaussian to fixed core numbers, which conflicts with Slurm choosing which cores your job runs on.</li>
+</ul>
+<p>The script lists any of these lines it finds on the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Overrides:</code> line of the job summary, and prints a warning. To check your input files before submitting:</p>
+<div class="highlight"><pre><span></span><span class="go">grep -iE '^[[:space:]]*%(mem|nproc|cpu)' *.gjf</span>
+</pre></div>
+<h2 id="Checking-your-job">Checking your job<a class="anchor-link" href="#Checking-your-job">&#182;</a></h2><p>Once the job has started, check that Gaussian is using the cores you asked for. Near the top of the Gaussian <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.log</code> file you should see:</p>
+
+<pre><code style="">Will use up to   48 processors via shared memory.</code></pre>
+<p>The number should match your <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">--cpus-per-task</code>. If it doesn't, a <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%NProcShared</code> or <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">%CPU</code> line in your input file is overriding the script.</p>
+<p>The job summary at the top of the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.out</code> file also shows:</p>
+<ul>
+<li><strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">CPUs:</code></strong> the cores Gaussian was given, and the CPUs and physical cores the job has.</li>
+<li><strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Memory:</code></strong> the memory Gaussian was given, and the memory the job has.</li>
+<li><strong><code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Overrides:</code></strong> this should say <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">none</code>.</li>
+</ul>
+<p>When the job finishes, the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.out</code> file ends with the exit code and Gaussian's <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Normal termination</code> or <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">Error termination</code> line. If you contact HPC support about a Gaussian job, please include the <code style="background-color:#F7F7F7;border:1px solid #CFCFCF">.out</code> file.</p>
 
 </div>
 </div>
