@@ -13088,18 +13088,18 @@ div#notebook {
   <img src="./images/anatra-header-banner.jpg"
        alt="University of Bath - Anatra HPC Documentation - Research Computing Team (DDaT)"
        style="display: block; width: 100%; height: auto;">
-</div><p><!-- Service notice banner: shown on every page. Remove or empty this block when there is no live notice. --></p>
-<div id="service-notice" style="
-  background: #fff3cd;
-  border: 1px solid #e0b84b;
-  border-radius: 6px;
-  padding: 10px 14px;
-  margin-bottom: 15px;
-  color: #111;
-">
-  <strong>Service notice:</strong> A programme of Anatra maintenance runs from 16 November to the end of December 2026,
-  including a one-day outage of the head node and login node on 25 November 2026.
-  See <a href="00_announcements.html">Announcements</a> for the schedule.
+</div><p><!-- What's new banner: scrolls on every page. To change it, edit the <a> items inside .news-track (keep each on one line, no blank lines inside this div). Remove the whole div when there is nothing to show. --></p>
+<div id="news-banner" class="news-banner" role="region" aria-label="What's new">
+  <a class="news-label" href="00_whats_new.html">What's new</a>
+  <div class="news-viewport">
+    <div class="news-track">
+      <a href="06_episode.html"><strong>New:</strong> Gaussian 16 job script and updated best practices. We highly encourage all Gaussian users to switch to it</a>
+      <span class="news-sep" aria-hidden="true">&#9670;</span>
+      <a href="00_announcements.html"><strong>Maintenance:</strong> time limits and backfill scheduling targeted for 18 January 2027</a>
+      <span class="news-sep" aria-hidden="true">&#9670;</span>
+      <a href="00_whats_new.html">See the <strong>What's New</strong> page for the latest updates</a>
+    </div>
+  </div>
 </div><div id="top-nav" style="
   margin: 10px 0 25px 0;
   padding: 12px 0;
@@ -13110,6 +13110,7 @@ div#notebook {
 ">
 
   <a href="00_schedule.html" class="top-nav-link">Schedule</a>
+  <a href="00_whats_new.html" class="top-nav-link">What's New</a>
   <a href="00_announcements.html" class="top-nav-link">Announcements</a>
   <a href="00_setup.html" class="top-nav-link">Setup</a>
   <a href="01_episode.html" class="top-nav-link">Anatra Access</a>
@@ -13125,6 +13126,72 @@ div#notebook {
   <a href="11_episode.html" class="top-nav-link">Running Anaconda Jobs</a>
 
 </div><style>
+  .news-banner {
+    display: flex;
+    align-items: stretch;
+    background: #fff3cd;
+    border: 1px solid #e0b84b;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    color: #111;
+  }
+
+  .news-label {
+    flex: none;
+    padding: 10px 14px;
+    background: #1f4e79;
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+
+  .news-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .news-track {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: news-scroll 40s linear infinite;
+  }
+
+  .news-track a {
+    color: #111 !important;
+    text-decoration: underline;
+  }
+
+  .news-sep {
+    margin: 0 18px;
+    color: #b8860b;
+  }
+
+  /* Pause so people can read and click */
+  .news-banner:hover .news-track,
+  .news-banner:focus-within .news-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes news-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
+  /* No scrolling for people who turn motion off: show the items wrapped instead */
+  @media (prefers-reduced-motion: reduce) {
+    .news-track {
+      animation: none;
+      padding: 10px 14px;
+      white-space: normal;
+    }
+  }
+
   .top-nav-link {
     display: inline-block;
     padding: 8px 14px;
@@ -13234,7 +13301,7 @@ div#notebook {
 <div class="w3-bar w3-blue-grey">
 <a href="./00_schedule.html" class="w3-left-align w3-bar-item w3-button w3-mobile" style="width:33%"><h2><i class="fa fa-angle-double-left"></i> Previous</h2></a>
 <a href="./00_announcements.html" class="w3-bar-item w3-button w3-center w3-mobile" style="width:33%"><h2>Schedule</h2></a>
-<a href="./01_episode.html" class="w3-right-align w3-bar-item w3-button w3-right w3-mobile" style="width:33%"><h2>Next <i class="fa fa-angle-double-right"></i></h2></a>
+<a href="./00_whats_new.html" class="w3-right-align w3-bar-item w3-button w3-right w3-mobile" style="width:33%"><h2>Next <i class="fa fa-angle-double-right"></i></h2></a>
 </div>
 </div>
 </div>
